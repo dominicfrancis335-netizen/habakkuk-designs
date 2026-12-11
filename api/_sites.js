@@ -24,6 +24,10 @@ module.exports = {
     "mindsetofmillionaires.habakkukbooks.co.za",
     "forbiddenlove.habakkukbooks.co.za",
     "float.habakkukai.co.za",
-    "certify.habakkukai.co.za"
+    "certify.habakkukai.co.za",
+    "emure-website.vercel.app",
+    "mrembo-luxe.vercel.app",
+    "noka.habakkukai.co.za",
+    "nokacoding.habakkukai.co.za"
   ]
 };
