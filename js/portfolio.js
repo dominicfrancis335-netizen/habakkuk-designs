@@ -15,6 +15,11 @@
   var cards = document.querySelectorAll(".portfolio__card[data-host]");
   if (!cards.length) return;
 
+  // Websites that are known to refuse being framed (they send X-Frame-Options: DENY).
+  // They go straight to the homepage screenshot, even if /api/embed-check is unavailable,
+  // so their preview is never an empty box.
+  var KNOWN_BLOCKED = ["certify.habakkukai.co.za"];
+
   var MESSAGES = {
     loading: "Loading a screenshot of this website…",
     noshot: "A screenshot of this website couldn't be captured automatically. Use the button below to open it in a new tab."
@@ -91,6 +96,11 @@
     var iframe = card.querySelector(".portfolio__iframe");
     if (!iframe || iframe.getAttribute("src") || card.getAttribute("data-shot")) return;
     var host = card.getAttribute("data-host");
+
+    if (KNOWN_BLOCKED.indexOf(host) !== -1) {
+      showScreenshot(card);
+      return;
+    }
 
     checkPromise.then(function (sites) {
       var info = sites && sites[host];
