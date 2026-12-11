@@ -25,7 +25,7 @@ module.exports = {
     "forbiddenlove.habakkukbooks.co.za",
     "float.habakkukai.co.za",
     "certify.habakkukai.co.za",
-    "emure-website.vercel.app",
+    "emure-website-nine.vercel.app",
     "mrembo-luxe.vercel.app",
     "noka.habakkukai.co.za",
     "nokacoding.habakkukai.co.za"

@@ -14,7 +14,7 @@
        Set the MICROLINK_API_KEY environment variable in Vercel for higher limits.
     2. thum.io    (https://www.thum.io) — free, no signup (1,000 views/month).
 
-  Successful screenshots are cached by Vercel's CDN for 7 days, so each site is
+  Successful screenshots are cached by the CDN for 1 day, so each site is
   captured about once a week, not on every visit.
 
   Only hosts listed in api/_sites.js can be captured (no open proxy / SSRF).
@@ -100,7 +100,7 @@ async function handler(req, res) {
       const image = await provider(host);
       res.statusCode = 200;
       res.setHeader("Content-Type", image.type);
-      res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000");
+      res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600");
       res.setHeader("X-Screenshot-Source", name);
       return res.end(image.buf);
     } catch (err) {

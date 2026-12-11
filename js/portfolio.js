@@ -18,6 +18,8 @@
   // Websites that are known to refuse being framed (they send X-Frame-Options: DENY).
   // They go straight to the homepage screenshot, even if /api/embed-check is unavailable,
   // so their preview is never an empty box.
+  // Bump this number to force every screenshot to be captured again.
+  var SHOT_VERSION = "20261211";
   var KNOWN_BLOCKED = ["certify.habakkukai.co.za"];
 
   var MESSAGES = {
@@ -89,7 +91,7 @@
     img.onerror = function () {
       setMessage(card, MESSAGES.noshot);
     };
-    img.src = "/api/screenshot?host=" + encodeURIComponent(host);
+    img.src = "/api/screenshot?host=" + encodeURIComponent(host) + "&v=" + SHOT_VERSION;
   }
 
   function loadCard(card) {
